@@ -48,6 +48,7 @@ export const metadata: Metadata = {
   // Search-engine ownership tokens (public by design; they only prove control of this site).
   verification: {
     google: "4fSrbTXxO4b0FL3D-h6NEE9qRg2Hnv-Md80LPD2IPEc",
+    other: { "msvalidate.01": "12B161F5EAECAED3213259D771000479" },
   },
 };
 
