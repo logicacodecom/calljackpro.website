@@ -45,6 +45,10 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  // Search-engine ownership tokens (public by design; they only prove control of this site).
+  verification: {
+    google: "4fSrbTXxO4b0FL3D-h6NEE9qRg2Hnv-Md80LPD2IPEc",
+  },
 };
 
 export const viewport: Viewport = {
