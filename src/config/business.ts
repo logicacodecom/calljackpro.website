@@ -76,6 +76,8 @@ const DEFAULT_SERVICE_AREAS = [
   "Riverview/FL",
   "Wesley Chapel/FL",
   "Palm Harbor/FL",
+  "Lakeland/FL",
+  "Plant City/FL",
   // Clarkston, MI area (Oakland County)
   "Clarkston/MI",
   "Waterford/MI",
