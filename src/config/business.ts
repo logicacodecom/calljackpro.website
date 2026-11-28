@@ -163,8 +163,8 @@ export const business = {
     profileUrls: list(env("NEXT_PUBLIC_PROFILE_URLS") ?? "https://yelp.to/_5v3on9zD5"),
   },
 
-  /** Google Analytics 4 measurement ID (G-XXXXXXX). Optional; enables call/lead tracking. */
-  gaMeasurementId: env("NEXT_PUBLIC_GA_MEASUREMENT_ID"),
+  /** Google Analytics 4 measurement ID (G-XXXXXXX). Defaults to the Call Jack Pro GA4 property; enables call/lead tracking. */
+  gaMeasurementId: env("NEXT_PUBLIC_GA_MEASUREMENT_ID") ?? "G-F7FB0NC7TW",
 } as const;
 
 /** Configured service areas with their page paths (/areas/<slug>). */
