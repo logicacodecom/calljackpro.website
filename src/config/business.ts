@@ -111,7 +111,7 @@ export const business = {
     href: `tel:${phoneE164}`,
   },
 
-  email: env("NEXT_PUBLIC_CONTACT_EMAIL"),
+  email: env("NEXT_PUBLIC_CONTACT_EMAIL") ?? "info@calljackpro.com",
 
   /**
    * Service areas (cities / neighborhoods). Leave empty until confirmed —

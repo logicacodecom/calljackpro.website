@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { services } from "@/config/services";
 import { business, serviceAreaPages } from "@/config/business";
+import { areaDetails } from "@/config/area-details";
 import { PageHero } from "@/components/sections/PageHero";
 import { EmergencyNightSection } from "@/components/sections/EmergencyNightSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
@@ -46,6 +47,7 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
   if (!area) notFound();
 
   const otherAreas = serviceAreaPages.filter((a) => a.slug !== area.slug && a.state === area.state);
+  const detail = areaDetails[area.slug];
 
   return (
     <>
@@ -57,7 +59,11 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
           serviceType: "Locksmith",
           url: `${business.siteUrl}${area.path}`,
           provider: { "@id": `${business.siteUrl}/#business` },
-          areaServed: { "@type": "City", name: area.name },
+          areaServed: {
+            "@type": "City",
+            name: area.name,
+            ...(detail && { containedInPlace: { "@type": "AdministrativeArea", name: `${detail.county.replace(/ \(.*\)$/, "")}, ${area.state}` } }),
+          },
         }}
       />
       <JsonLd data={breadcrumbJsonLd([{ name: `Service in ${area.name}`, path: area.path }])} />
@@ -70,8 +76,8 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
         }
         lead={
           <p>
-            Locked out, need a lock rekeyed, or have a list of small jobs around the house? Jack comes to you in{" "}
-            {area.city} in a fully equipped service van.{" "}
+            {detail?.intro ??
+              `Locked out, need a lock rekeyed, or have a list of small jobs around the house? We come to you in ${area.city} in a mobile service van.`}{" "}
             {business.hours.lockout247 && <strong>Emergency lockouts are handled 24/7.</strong>}
           </p>
         }
@@ -113,6 +119,27 @@ export default async function AreaPage({ params }: PageProps<"/areas/[city]">) {
           Call {business.phone.display} — you&rsquo;ll talk with Jack directly.
         </p>
       </section>
+
+      {detail && (
+        <section aria-labelledby="area-local-heading" className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+          <h2 id="area-local-heading" className="font-heading text-3xl">
+            Around {area.city}
+          </h2>
+          <p className="mt-2 text-lg">
+            We cover {area.city} in {detail.county}
+            {detail.places.length > 0 && <>, including {detail.places.join(", ")}</>}. Not sure if you&rsquo;re in our area?
+            Call {business.phone.display} and we&rsquo;ll confirm.
+          </p>
+          <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            {detail.tips.map((t) => (
+              <li key={t.title} className="rounded-[var(--radius-card)] border-2 border-ink/80 p-5">
+                <h3 className="font-heading text-xl">{t.title}</h3>
+                <p className="mt-1">{t.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {otherAreas.length > 0 && (
         <section aria-labelledby="other-areas-heading" className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
