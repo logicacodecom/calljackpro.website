@@ -98,6 +98,21 @@ export const areaDetails: Record<string, AreaDetail> = {
     tips: [coastalFL, rekeyMove, stormFL],
   },
 
+  lakeland: {
+    county: "Polk County",
+    intro:
+      "Lakeland sits along I-4 between Tampa and Orlando, with homes around its many lakes, from Lake Morton and Lake Hollingsworth to the neighborhoods near Florida Southern College. We come to you there for lockouts, rekeying and small home repairs.",
+    places: ["Downtown Lakeland", "Lake Morton", "Lake Hollingsworth", "Dixieland", "South Lakeland", "Lakeland Highlands"],
+    tips: [rekeyMove, rentals, stormFL],
+  },
+  "plant-city": {
+    county: "Hillsborough County",
+    intro:
+      "Plant City, in eastern Hillsborough County and home of the Florida Strawberry Festival, mixes historic downtown homes, farms and newer subdivisions. We come to you there for home, car and business lockouts, lock work and handyperson jobs.",
+    places: ["Historic Downtown Plant City", "Walden Lake", "Dover", "Turkey Creek"],
+    tips: [rekeyMove, rentals, stormFL],
+  },
+
   // ── Clarkston, MI area (Oakland County) ──────────────────────────
   clarkston: {
     county: "Oakland County",
