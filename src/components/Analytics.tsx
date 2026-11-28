@@ -18,7 +18,7 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
 }
 
 /**
- * Google Analytics 4, loaded only when NEXT_PUBLIC_GA_MEASUREMENT_ID is set.
+ * Google Analytics 4 (business.gaMeasurementId; env NEXT_PUBLIC_GA_MEASUREMENT_ID overrides the default).
  * Tracks every tap on a tel: link as `call_click` (mark it as a key event in GA4)
  * so you can see which pages turn visitors into phone calls.
  */
