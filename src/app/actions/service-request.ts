@@ -19,11 +19,13 @@ export async function submitServiceRequest(
 
   // --- Spam protection -----------------------------------------------------
   // 1) Honeypot: real visitors never see or fill this field.
-  const honeypot = String(form.get("company_website") ?? "");
-  // 2) Time trap: bots tend to submit instantly.
-  const startedAt = Number(form.get("startedAt") ?? 0);
-  const tooFast = !startedAt || Date.now() - startedAt < MIN_FILL_MS;
+  const honeypot = String(form.get("cjp_hp_note") ?? "");
+  // 2) Time trap: bots tend to submit instantly. The browser sends how long the
+  //    form was open (elapsed ms), so device clock differences don't matter.
+  const elapsedMs = Number(form.get("elapsedMs") ?? 0);
+  const tooFast = !Number.isFinite(elapsedMs) || elapsedMs < MIN_FILL_MS;
   if (honeypot || tooFast) {
+    console.warn(`[service-request] blocked as spam: ${honeypot ? "honeypot filled" : `too fast (${elapsedMs}ms)`}`);
     // Respond like a normal failure without revealing the reason.
     return { status: "error", message: "We couldn't send your request. Please call us instead.", values };
   }
