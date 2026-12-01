@@ -150,12 +150,11 @@ export function ServiceRequestForm({
         <div role="note" className="flex gap-3 rounded-xl border-2 border-dashed border-ink bg-mist p-4 text-sm">
           <TriangleAlert aria-hidden className="size-5 shrink-0" />
           <p>
-            <strong>Online requests are not connected yet.</strong> This form needs a delivery integration
-            (see README → &ldquo;Service request form&rdquo;) before it can accept requests. Please call{" "}
+            <strong>Online requests aren&rsquo;t available right now.</strong> Please call{" "}
             <a href={business.phone.href} className="font-bold underline">
               {business.phone.display}
-            </a>
-            .
+            </a>{" "}
+            and Jack will help you directly.
           </p>
         </div>
       )}
