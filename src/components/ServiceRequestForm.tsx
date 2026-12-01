@@ -115,9 +115,16 @@ export function ServiceRequestForm({
       return;
     }
     const data = new FormData(e.currentTarget);
-    data.set("startedAt", String(startedAt.current));
+    // Send elapsed time, not a timestamp, so a visitor's wrong device clock can't block them.
+    data.set("elapsedMs", String(startedAt.current ? Date.now() - startedAt.current : 0));
     startTransition(() => formAction(data));
   }
+
+  // Fallback start time for visitors whose browser autofills every field
+  // without firing change events.
+  useEffect(() => {
+    if (!startedAt.current) startedAt.current = Date.now();
+  }, []);
 
   useEffect(() => {
     if (state.status === "success") trackEvent("generate_lead", { form: "service_request" });
@@ -165,8 +172,19 @@ export function ServiceRequestForm({
 
       {/* Spam protection: honeypot (hidden from people & assistive tech) + fill-time check */}
       <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="company_website">Leave this field empty</label>
-        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+        {/* Neutral name so browser autofill and password managers don't fill it. */}
+        <label htmlFor="cjp_hp_note">Leave this field empty</label>
+        <input
+          id="cjp_hp_note"
+          name="cjp_hp_note"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-1p-ignore
+          data-lpignore="true"
+          data-bwignore
+          data-form-type="other"
+        />
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
