@@ -41,7 +41,7 @@ src/config/navigation.ts   ← nav + services menu
 src/components/            ← Header, MobileCallBar, Footer, HeroSection, ServicesGrid,
                              ServiceCard, TrustFeatures, EmergencyNightSection, ContactCTA,
                              ServiceRequestForm, PrimaryCTA (CallButton / HelpButton) …
-src/lib/lead-delivery.ts   ← form delivery integration interface (webhook / Resend)
+src/lib/lead-delivery.ts   ← form delivery integration interface (webhook / Gmail)
 src/lib/structured-data.tsx← LocalBusiness/Locksmith, Service, Breadcrumb JSON-LD
 public/images/             ← illustrations derived from the supplied artwork
 ```
@@ -61,12 +61,11 @@ Configure at least one provider (server-side env vars):
 
 * **Webhook:** `LEAD_WEBHOOK_URL` (+ optional `LEAD_WEBHOOK_SECRET`, sent as a Bearer token). The webhook receives
   `{ type: "service_request", business, lead: { name, phone, service, serviceLabel, emergency, location, description, preferredTime, submittedAt, source } }`.
-* **Email via Resend (recommended):** only `RESEND_API_KEY` is required. Requests go to
-  `calljackpro@gmail.com` unless `LEAD_EMAIL_TO` overrides it. `LEAD_EMAIL_FROM` is optional:
-  left blank, mail comes from Resend's test sender `onboarding@resend.dev`, which only delivers to the email address
-  the Resend account was created with (so sign up with the inbox that should get leads). To send to any address,
-  verify `calljackpro.com` under Resend → Domains and set e.g. `LEAD_EMAIL_FROM="Call Jack Pro <leads@calljackpro.com>"`.
-  Emergency categories get an `[URGENT]` subject, and the email has a tap-to-call button for the customer's number.
+* **Email via Gmail (recommended):** only `GMAIL_APP_PASSWORD` is required. Mail is sent through Gmail's SMTP
+  server from `calljackpro@gmail.com` (override with `GMAIL_USER`) to that same inbox (override with `LEAD_EMAIL_TO`,
+  comma-separated). To get the password: turn on 2-Step Verification for the Google account, then create one at
+  https://myaccount.google.com/apppasswords. Emergency categories get an `[URGENT]` subject, and the email has a
+  tap-to-call button for the customer's number.
 
 If both are set, the lead is sent to both. The visitor sees success if at least one accepts it.
 To add another provider, implement `LeadDeliveryProvider` in `src/lib/lead-delivery.ts`.
@@ -87,7 +86,7 @@ Pages are statically prerendered, so set these env vars **before building/deploy
 - [x] Phone number: (954) 662-2972 (built-in default; override with `NEXT_PUBLIC_PHONE_DISPLAY`)
 - [x] Production domain: https://www.calljackpro.com (built-in default; override with `NEXT_PUBLIC_SITE_URL` for previews)
 - [x] No physical address (mobile service-area business): the address stays unset and is never displayed or marked up
-- [ ] Form delivery provider (webhook or Resend)
+- [ ] Form delivery provider (webhook or Gmail: set GMAIL_APP_PASSWORD)
 - [x] Service areas: Tampa Bay Area, FL (Tampa, St. Petersburg, Clearwater, Brandon, Largo, Riverview, Wesley Chapel, Palm Harbor) and Clarkston, MI area (Clarkston, Waterford, Independence Township, Lake Orion, Auburn Hills, Pontiac). Built-in default in `src/config/business.ts`; override with `NEXT_PUBLIC_SERVICE_AREAS` ("City/ST, …") / `NEXT_PUBLIC_REGION_LABEL`
 - [x] Google Business Profile link: https://share.google/iE1gBzzXEU6oSwhTQ (built-in default; override with `NEXT_PUBLIC_GOOGLE_BUSINESS_URL`)
 - [ ] Google review link: `NEXT_PUBLIC_GOOGLE_REVIEW_URL`

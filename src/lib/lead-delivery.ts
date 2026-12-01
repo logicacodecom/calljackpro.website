@@ -1,4 +1,5 @@
 import "server-only";
+import nodemailer from "nodemailer";
 import { business } from "@/config/business";
 import { requestCategories } from "@/config/services";
 import { phoneDigits, type ServiceRequestInput } from "./service-request";
@@ -13,10 +14,9 @@ import { phoneDigits, type ServiceRequestInput } from "./service-request";
  * Providers (configure via environment variables, see .env.example):
  *  - Webhook: LEAD_WEBHOOK_URL (+ optional LEAD_WEBHOOK_SECRET) — POSTs JSON.
  *    Works with Zapier, Make, n8n, Slack workflow webhooks, a CRM, etc.
- *  - Resend email: RESEND_API_KEY (+ optional LEAD_EMAIL_TO, default
- *    calljackpro@gmail.com, and optional LEAD_EMAIL_FROM).
- *    Without LEAD_EMAIL_FROM it sends from Resend's shared test sender, which
- *    only delivers to the email address the Resend account was created with.
+ *  - Gmail: GMAIL_APP_PASSWORD (+ optional GMAIL_USER, default
+ *    calljackpro@gmail.com, and LEAD_EMAIL_TO, default the same Gmail address).
+ *    Sends through Gmail's SMTP server with a Google App Password.
  */
 export type ServiceLead = ServiceRequestInput & {
   serviceLabel: string;
@@ -51,16 +51,14 @@ const webhookProvider: LeadDeliveryProvider = {
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-/** Resend's shared sender: works with no domain setup, but only delivers to the Resend account's own email. */
-const RESEND_TEST_SENDER = `${business.name} Website <onboarding@resend.dev>`;
+const DEFAULT_GMAIL = "calljackpro@gmail.com";
+const gmailUser = () => process.env.GMAIL_USER?.trim() || DEFAULT_GMAIL;
+/** App Passwords are shown with spaces ("abcd efgh ijkl mnop"); Gmail wants them without. */
+const gmailPassword = () => process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "") ?? "";
 
-/** Inbox that receives form requests unless LEAD_EMAIL_TO overrides it. */
-const DEFAULT_LEAD_EMAIL_TO = "calljackpro@gmail.com";
-const leadEmailTo = () => process.env.LEAD_EMAIL_TO?.trim() || DEFAULT_LEAD_EMAIL_TO;
-
-const resendProvider: LeadDeliveryProvider = {
-  name: "resend",
-  isConfigured: () => Boolean(process.env.RESEND_API_KEY?.trim()),
+const gmailProvider: LeadDeliveryProvider = {
+  name: "gmail",
+  isConfigured: () => Boolean(gmailPassword()),
   async deliver(lead) {
     const tel = `tel:+1${phoneDigits(lead.phone)}`;
     const rows: [string, string, string?][] = [
@@ -74,31 +72,31 @@ const resendProvider: LeadDeliveryProvider = {
     ];
     const cell = ([, v, href]: [string, string, string?]) =>
       href ? `<a href="${escapeHtml(href)}">${escapeHtml(v)}</a>` : escapeHtml(v).replace(/\n/g, "<br>");
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY!.trim()}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: process.env.LEAD_EMAIL_FROM?.trim() || RESEND_TEST_SENDER,
-        to: leadEmailTo().split(",").map((s) => s.trim()).filter(Boolean),
-        subject: `${lead.emergency ? "[URGENT] " : ""}New request: ${lead.serviceLabel} — ${lead.name} (${lead.phone})`,
-        text: [
-          `New service request from the website. Call back: ${lead.phone}`,
-          "",
-          ...rows.map(([k, v]) => `${k}: ${v}`),
-        ].join("\n"),
-        html: `<p style="font-size:16px"><strong>New service request from the website.</strong><br>
+
+    const transport = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: gmailUser(), pass: gmailPassword() },
+      connectionTimeout: 10_000,
+      greetingTimeout: 10_000,
+      socketTimeout: 15_000,
+    });
+    await transport.sendMail({
+      from: { name: `${business.name} Website`, address: gmailUser() },
+      to: (process.env.LEAD_EMAIL_TO?.trim() || gmailUser()).split(",").map((s) => s.trim()).filter(Boolean),
+      subject: `${lead.emergency ? "[URGENT] " : ""}New request: ${lead.serviceLabel} — ${lead.name} (${lead.phone})`,
+      text: [`New service request from the website. Call back: ${lead.phone}`, "", ...rows.map(([k, v]) => `${k}: ${v}`)].join(
+        "\n",
+      ),
+      html: `<p style="font-size:16px"><strong>New service request from the website.</strong><br>
 <a href="${escapeHtml(tel)}" style="display:inline-block;margin-top:8px;padding:10px 16px;background:#FFCC00;color:#111;font-weight:bold;text-decoration:none;border-radius:8px">Call ${escapeHtml(lead.name)} back: ${escapeHtml(lead.phone)}</a></p>
 <table cellpadding="6" style="border-collapse:collapse;font-size:15px">${rows
-          .map((r) => `<tr><th align="left" valign="top">${escapeHtml(r[0])}</th><td>${cell(r)}</td></tr>`)
-          .join("")}</table>`,
-      }),
-      signal: AbortSignal.timeout(10_000),
+        .map((r) => `<tr><th align="left" valign="top">${escapeHtml(r[0])}</th><td>${cell(r)}</td></tr>`)
+        .join("")}</table>`,
     });
-    if (!res.ok) throw new Error(`Resend responded ${res.status}: ${(await res.text()).slice(0, 300)}`);
   },
 };
 
-const providers: LeadDeliveryProvider[] = [webhookProvider, resendProvider];
+const providers: LeadDeliveryProvider[] = [webhookProvider, gmailProvider];
 
 export const isLeadDeliveryConfigured = () => providers.some((p) => p.isConfigured());
 
