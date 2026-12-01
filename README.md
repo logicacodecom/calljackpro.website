@@ -61,7 +61,8 @@ Configure at least one provider (server-side env vars):
 
 * **Webhook:** `LEAD_WEBHOOK_URL` (+ optional `LEAD_WEBHOOK_SECRET`, sent as a Bearer token). The webhook receives
   `{ type: "service_request", business, lead: { name, phone, service, serviceLabel, emergency, location, description, preferredTime, submittedAt, source } }`.
-* **Email via Resend (recommended):** `RESEND_API_KEY` and `LEAD_EMAIL_TO` are required. `LEAD_EMAIL_FROM` is optional:
+* **Email via Resend (recommended):** only `RESEND_API_KEY` is required. Requests go to
+  `calljackpro@gmail.com` unless `LEAD_EMAIL_TO` overrides it. `LEAD_EMAIL_FROM` is optional:
   left blank, mail comes from Resend's test sender `onboarding@resend.dev`, which only delivers to the email address
   the Resend account was created with (so sign up with the inbox that should get leads). To send to any address,
   verify `calljackpro.com` under Resend → Domains and set e.g. `LEAD_EMAIL_FROM="Call Jack Pro <leads@calljackpro.com>"`.

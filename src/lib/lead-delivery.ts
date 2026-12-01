@@ -13,7 +13,8 @@ import { phoneDigits, type ServiceRequestInput } from "./service-request";
  * Providers (configure via environment variables, see .env.example):
  *  - Webhook: LEAD_WEBHOOK_URL (+ optional LEAD_WEBHOOK_SECRET) — POSTs JSON.
  *    Works with Zapier, Make, n8n, Slack workflow webhooks, a CRM, etc.
- *  - Resend email: RESEND_API_KEY + LEAD_EMAIL_TO (+ optional LEAD_EMAIL_FROM).
+ *  - Resend email: RESEND_API_KEY (+ optional LEAD_EMAIL_TO, default
+ *    calljackpro@gmail.com, and optional LEAD_EMAIL_FROM).
  *    Without LEAD_EMAIL_FROM it sends from Resend's shared test sender, which
  *    only delivers to the email address the Resend account was created with.
  */
@@ -53,9 +54,13 @@ const escapeHtml = (s: string) =>
 /** Resend's shared sender: works with no domain setup, but only delivers to the Resend account's own email. */
 const RESEND_TEST_SENDER = `${business.name} Website <onboarding@resend.dev>`;
 
+/** Inbox that receives form requests unless LEAD_EMAIL_TO overrides it. */
+const DEFAULT_LEAD_EMAIL_TO = "calljackpro@gmail.com";
+const leadEmailTo = () => process.env.LEAD_EMAIL_TO?.trim() || DEFAULT_LEAD_EMAIL_TO;
+
 const resendProvider: LeadDeliveryProvider = {
   name: "resend",
-  isConfigured: () => Boolean(process.env.RESEND_API_KEY?.trim() && process.env.LEAD_EMAIL_TO?.trim()),
+  isConfigured: () => Boolean(process.env.RESEND_API_KEY?.trim()),
   async deliver(lead) {
     const tel = `tel:+1${phoneDigits(lead.phone)}`;
     const rows: [string, string, string?][] = [
@@ -74,7 +79,7 @@ const resendProvider: LeadDeliveryProvider = {
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY!.trim()}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.LEAD_EMAIL_FROM?.trim() || RESEND_TEST_SENDER,
-        to: process.env.LEAD_EMAIL_TO!.split(",").map((s) => s.trim()).filter(Boolean),
+        to: leadEmailTo().split(",").map((s) => s.trim()).filter(Boolean),
         subject: `${lead.emergency ? "[URGENT] " : ""}New request: ${lead.serviceLabel} — ${lead.name} (${lead.phone})`,
         text: [
           `New service request from the website. Call back: ${lead.phone}`,
