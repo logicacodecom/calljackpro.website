@@ -171,6 +171,15 @@ export type DecoratingIdea = {
 };
 
 const img = (slug: string) => `/images/christmas/${slug}.webp`;
+const pexels = (slug: string, height: number, alt: string, credit: string, handle: string): IdeaPhoto => ({
+  src: `/images/christmas/photos/${slug}.webp`,
+  width: 1600,
+  height,
+  alt,
+  credit,
+  creditUrl: `https://www.pexels.com/@${handle}/`,
+  source: "Pexels",
+});
 
 export const christmasCampaign = {
   id: "christmas-2026",
@@ -392,6 +401,13 @@ export const christmasCampaign = {
       title: "Festive front porch",
       summary: "A lit garland around the door, a wreath and a couple of poinsettias make a warm welcome.",
       image: img("festive-front-porch"),
+      photo: pexels(
+        "festive-front-porch",
+        1067,
+        "Stone steps and a front entry at night, wrapped in warm white string lights, with potted plants, poinsettias and garland",
+        "Frederick Adegoke Snr.",
+        "thelionics",
+      ),
       alt: "Illustration of a red front door framed by lit green garland, with a large wreath, two potted poinsettias, glowing lanterns and lit windows on each side",
       steps: [
         "Frame the door with pre-lit garland using adhesive hooks or garland clips on the trim.",
@@ -505,6 +521,13 @@ export const christmasCampaign = {
       title: "Christmas window decorations",
       summary: "Wreaths, window lights and a candle glow look great from the street and from inside.",
       image: img("christmas-window-decorations"),
+      photo: pexels(
+        "christmas-window-decorations",
+        1095,
+        "Two windows on a wooden cabin outlined in warm white mini lights at night, with string lights along the eave",
+        "Bruno Kraler",
+        "brunorock",
+      ),
       alt: "Illustration of two glowing front windows, each outlined in warm-white lights with a green wreath and red bow in the center, garland on the sills and lit shrubs below",
       steps: [
         "Outline window frames with mini lights using adhesive light clips.",
@@ -536,6 +559,13 @@ export const christmasCampaign = {
       title: "Magical backyard & lanai lighting",
       summary: "Café string lights across the lanai turn your pool and patio into a holiday hangout.",
       image: img("backyard-lanai-lighting"),
+      photo: pexels(
+        "backyard-lanai-lighting",
+        1067,
+        "A pool deck and covered patio surrounded by palm trees at dusk, ready for string lights",
+        "Jonathan Borba",
+        "jonathanborba",
+      ),
       alt: "Illustration of a Florida screened lanai at night with warm café string lights draped across the ceiling, a pool, patio furniture and a lit palm tree outside",
       steps: [
         "Plan the layout: zig-zag across the lanai or run lines along the frame.",
@@ -637,6 +667,13 @@ export const christmasCampaign = {
       title: "Indoor Christmas decorations",
       summary: "Tree, lights, ornaments and garland — set up for you so you can enjoy the season.",
       image: img("indoor-christmas-decorations"),
+      photo: pexels(
+        "indoor-christmas-decorations",
+        1067,
+        "A living room with a tall decorated Christmas tree, wrapped gifts, garland on the mantel and lamps",
+        "Douglas Mendes",
+        "doouglasma",
+      ),
       alt: "Illustration of a cozy living room with a decorated Christmas tree with warm lights and red ornaments, wrapped gifts, a poinsettia and a window showing a palm tree at night",
       steps: [
         "Pick the tree spot first: near an outlet, away from vents and foot traffic.",
@@ -700,6 +737,13 @@ export const christmasCampaign = {
       title: "Post-holiday decoration removal",
       summary: "Jack takes everything down, coils the lights and packs it all, labeled for next Christmas.",
       image: img("post-holiday-decoration-removal"),
+      photo: pexels(
+        "post-holiday-decoration-removal",
+        985,
+        "A box of red ornaments and tangled warm string lights, packed away after the holidays",
+        "Peter Fazekas",
+        "peterfazekas",
+      ),
       alt: "Illustration of a Florida home in daylight with labeled storage bins for lights, decor and wreaths, a neatly coiled light reel and a wreath ready to pack",
       steps: [
         "Unplug everything and take down lights in the reverse order they went up.",
