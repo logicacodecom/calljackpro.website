@@ -32,6 +32,124 @@ export type ChristmasServiceId = "roofline" | "palms" | "porch" | "yard" | "lana
 
 export type ChristmasService = { id: ChristmasServiceId; title: string; text: string };
 
+/**
+ * Store products used in the ideas' shopping lists. Prices are the ranges we
+ * found on each store's site in December 2026 (sale and regular). They change
+ * often — update `pricesChecked` when you re-check them. `price: null` means
+ * no price was published; the page shows "Check price".
+ * These are retail prices for customers who buy their own decorations, not
+ * Call Jack Pro prices.
+ */
+export type Store = "Home Depot" | "Lowe's" | "Ace Hardware";
+export type Product = { name: string; store: Store; url: string; price: [number, number] | null };
+
+export const products = {
+  c9: {
+    name: "Warm-white LED C9 string, 100 bulbs",
+    store: "Home Depot",
+    url: "https://www.homedepot.com/b/Holiday-Decorations-Christmas-Decorations-Christmas-Lights/C9/LED/N-5yc1vZc3tbZ1z0z798Z1z11erc",
+    price: [29.98, 69.98],
+  },
+  mini: {
+    name: "Warm-white LED mini lights, 100 bulbs (about 29 ft)",
+    store: "Home Depot",
+    url: "https://www.homedepot.com/p/Home-Accents-Holiday-100L-Warm-White-Christmas-Mini-LED-String-Lights-TY622-1715WW/301684891",
+    price: [4.98, 19.98],
+  },
+  miniMulti: {
+    name: "Multicolor LED mini lights, 100 bulbs (about 29 ft)",
+    store: "Home Depot",
+    url: "https://www.homedepot.com/p/Home-Accents-Holiday-29-5-ft-100-Light-LED-Mini-Multi-Color-String-Light-with-White-Wire-L9100209MU01/311558368",
+    price: null,
+  },
+  clips: {
+    name: "Gutter & shingle light clips, 100-pack",
+    store: "Lowe's",
+    url: "https://www.lowes.com/pd/100-Pack-Resin-Composite-Gutter-Shingle-Clips/5001696865",
+    price: [6.98, 8.98],
+  },
+  netLights: {
+    name: "Warm-white LED net lights, 4 × 6 ft",
+    store: "Ace Hardware",
+    url: "https://www.acehardware.com/p/9096719",
+    price: [22.99, 22.99],
+  },
+  wreath: {
+    name: "24 in. pre-lit LED wreath",
+    store: "Home Depot",
+    url: "https://homedepot.com/p/Northlight-24-in-Pre-Lit-LED-Canadian-Pine-Artificial-Christmas-Wreath-with-Multi-Color-Lights-32913208/312040839",
+    price: [31.97, 69.98],
+  },
+  garland: {
+    name: "9 ft pre-lit garland (battery LED)",
+    store: "Home Depot",
+    url: "https://homedepot.com/p/Home-Accents-Holiday-9-ft-Prelit-Holiday-Boxwood-Garland-22GR50026/320185829",
+    price: [49.98, 59.98],
+  },
+  candyCanes: {
+    name: "20 in. lighted candy cane stakes, set of 3",
+    store: "Home Depot",
+    url: "https://homedepot.com/p/Northlight-20-in-Lighted-Candy-Cane-Christmas-Pathway-Lights-Lawn-Stakes-Set-of-3-35764487/331503426",
+    price: [36.99, 54.98],
+  },
+  patioLights: {
+    name: "48 ft outdoor LED patio string lights",
+    store: "Home Depot",
+    url: "https://www.homedepot.com/p/Hampton-Bay-24-Light-48-ft-Indoor-Outdoor-Plug-In-Filament-LED-S14-Edison-Bulb-String-Light-SL48-182-FILG2-HD-24/334462061",
+    price: [36.97, 69.99],
+  },
+  windowCandles: {
+    name: "Battery LED window candles with timer, set of 4",
+    store: "Home Depot",
+    url: "https://www.homedepot.com/p/Northlight-Set-of-4-Battery-Operated-LED-Flickering-Window-Christmas-Candle-Lamp-with-Timer-8-5-32912616/311403306",
+    price: [29.98, 29.98],
+  },
+  timer: {
+    name: "Outdoor 7-day plug-in timer",
+    store: "Home Depot",
+    url: "https://www.homedepot.com/p/Woods-15-Amp-7-Day-Outdoor-Plug-In-Dual-Outlet-Digital-Timer-Black-50014WD/301133241",
+    price: [11.92, 13.77],
+  },
+  cord: {
+    name: "25 ft outdoor extension cord, triple-tap (16/3)",
+    store: "Home Depot",
+    url: "https://homedepot.com/p/HDX-25-ft-16-3-Light-Duty-Indoor-Outdoor-Landscape-Extension-Cord-with-Multiple-Outlet-Triple-Tap-End-Green-SJTW16325GNPB/204279526",
+    price: [14.97, 15.39],
+  },
+  plantTies: {
+    name: "Soft reusable plant ties, 65 ft roll",
+    store: "Home Depot",
+    url: "https://homedepot.com/p/Garden-Twisty-Plant-Tie-65-ft-GA520/313269754",
+    price: [4.99, 4.99],
+  },
+  storage: {
+    name: "Light storage box with 4 reels",
+    store: "Lowe's",
+    url: "https://www.lowes.com/pd/Homz-Products-4-Reel-100-Light-String-Light-Storage-Container/3120653",
+    price: null,
+  },
+  tree: {
+    name: "6.5 ft pre-lit artificial Christmas tree",
+    store: "Lowe's",
+    url: "https://www.lowes.com/pd/Holiday-Living-6-5-ft-Pre-Lit-Traditional-Artificial-Christmas-Tree-with-300-Color-Changing-Color-Changing-LED-Lights/1003313484",
+    price: null,
+  },
+} satisfies Record<string, Product>;
+
+export type ProductId = keyof typeof products;
+export type ShoppingItem = { product: ProductId; qty: number; note?: string };
+
+/** Optional real stock photo for an idea (shown above the illustration, credited). */
+export type IdeaPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  credit: string;
+  creditUrl: string;
+  source: "Unsplash" | "Pexels";
+};
+
 export type DecoratingIdea = {
   day: number;
   slug: string;
@@ -45,6 +163,11 @@ export type DecoratingIdea = {
   safety: string[];
   /** Services preselected in the estimate form by "Get This Look". */
   services: ChristmasServiceId[];
+  /** The idea told as a short story: the starting point, the plan, the finished result. */
+  story: { scene: string; plan: string; result: string };
+  /** Cost sheet for an example Florida single-story home. */
+  shopping: ShoppingItem[];
+  photo?: IdeaPhoto;
 };
 
 const img = (slug: string) => `/images/christmas/${slug}.webp`;
@@ -127,13 +250,33 @@ export const christmasCampaign = {
   ],
 
   services: [
-    { id: "roofline", title: "Christmas lights & roofline", text: "Classic lights along accessible single-story rooflines, eaves and gutters." },
-    { id: "palms", title: "Palm trees, shrubs & gardens", text: "Wrapped palm trunks, lit fronds, net lights on shrubs and garden beds." },
-    { id: "porch", title: "Front porch, entrance & windows", text: "Wreaths, garland, door and window decorations that welcome guests." },
+    {
+      id: "roofline",
+      title: "Christmas lights & roofline",
+      text: "Classic lights along accessible single-story rooflines, eaves and gutters.",
+    },
+    {
+      id: "palms",
+      title: "Palm trees, shrubs & gardens",
+      text: "Wrapped palm trunks, lit fronds, net lights on shrubs and garden beds.",
+    },
+    {
+      id: "porch",
+      title: "Front porch, entrance & windows",
+      text: "Wreaths, garland, door and window decorations that welcome guests.",
+    },
     { id: "yard", title: "Yard & pathway decorations", text: "Candy canes, stake lights, pathway markers and yard decorations." },
-    { id: "lanai", title: "Backyard, patio & lanai lighting", text: "String lights for the lanai, pool cage, patio and outdoor living area." },
+    {
+      id: "lanai",
+      title: "Backyard, patio & lanai lighting",
+      text: "String lights for the lanai, pool cage, patio and outdoor living area.",
+    },
     { id: "indoor", title: "Indoor Christmas decorating", text: "Tree setup and lights, garland, mantels, shelves and windows." },
-    { id: "removal", title: "Post-holiday decoration removal", text: "Everything taken down carefully, coiled, packed and labeled for next year." },
+    {
+      id: "removal",
+      title: "Post-holiday decoration removal",
+      text: "Everything taken down carefully, coiled, packed and labeled for next year.",
+    },
   ] satisfies ChristmasService[],
 
   /** What we do and don't do — keeps expectations clear and work low-risk. */
@@ -155,6 +298,9 @@ export const christmasCampaign = {
     ideasTagline: "Get inspired. Get festive. Call Jack.",
   },
 
+  /** When the store prices in `products` were last checked. */
+  pricesChecked: "December 2026",
+
   ideas: [
     {
       day: 1,
@@ -169,7 +315,12 @@ export const christmasCampaign = {
         "Attach lights with plastic all-in-one gutter or shingle clips every 12 inches for straight, even lines.",
         "Start at the outlet end, keep the plug-in point hidden, and use a single outdoor timer for dusk-to-11 pm.",
       ],
-      materials: ["Warm-white LED C9 or mini lights", "All-in-one gutter/shingle clips", "Outdoor-rated extension cord", "Outdoor plug-in timer"],
+      materials: [
+        "Warm-white LED C9 or mini lights",
+        "All-in-one gutter/shingle clips",
+        "Outdoor-rated extension cord",
+        "Outdoor plug-in timer",
+      ],
       budget: [
         "Light only the front-facing roofline — it's what neighbors and visitors see.",
         "LED mini lights cost less than C9 bulbs and use a fraction of the power.",
@@ -180,6 +331,18 @@ export const christmasCampaign = {
         "Steep or two-story roofs need a specialist — Jack decorates accessible single-story rooflines.",
       ],
       services: ["roofline"],
+      story: {
+        scene:
+          "A single-story Brandon home with about 100 feet of front roofline, sitting dark while the rest of the street lights up.",
+        plan: "One clean line of warm-white C9 bulbs along the front gutters and eaves, clipped every foot and switched on by a timer at dusk.",
+        result: "From the street the whole house is outlined in a warm glow — simple, classic and easy to take down in January.",
+      },
+      shopping: [
+        { product: "c9", qty: 2, note: "covers about 100–130 ft" },
+        { product: "clips", qty: 1 },
+        { product: "timer", qty: 1 },
+        { product: "cord", qty: 1 },
+      ],
     },
     {
       day: 2,
@@ -194,7 +357,12 @@ export const christmasCampaign = {
         "Secure the strand with soft zip ties or plant ties — loosely, so you don't damage the trunk.",
         "For extra wow, add a short strand along a few lower fronds, or use a single color per palm.",
       ],
-      materials: ["LED mini or wide-angle lights (warm white or color)", "Soft plant ties or reusable zip ties", "Outdoor-rated extension cord", "Outdoor timer"],
+      materials: [
+        "LED mini or wide-angle lights (warm white or color)",
+        "Soft plant ties or reusable zip ties",
+        "Outdoor-rated extension cord",
+        "Outdoor timer",
+      ],
       budget: [
         "Wrap trunks only — it gives most of the effect for about half the lights.",
         "Light the one palm closest to the street instead of every tree.",
@@ -205,6 +373,18 @@ export const christmasCampaign = {
         "Tall palms need to be reachable from a ladder — we don't climb trees.",
       ],
       services: ["palms"],
+      story: {
+        scene:
+          "Two palms with 15-foot trunks frame the driveway — the most Florida thing about the house, and invisible after dark.",
+        plan: "Spiral warm-white mini lights up each trunk, hand-width apart, held with soft plant ties. Rule of thumb: one 100-light strand per 5 ft of trunk.",
+        result: "Two glowing palms that say “Florida Christmas” from a block away — no ladder work on the roof at all.",
+      },
+      shopping: [
+        { product: "mini", qty: 6, note: "3 strands per 15 ft trunk" },
+        { product: "plantTies", qty: 1 },
+        { product: "cord", qty: 1 },
+        { product: "timer", qty: 1 },
+      ],
     },
     {
       day: 3,
@@ -219,14 +399,35 @@ export const christmasCampaign = {
         "Add symmetry: matching planters, poinsettias or lanterns on each side of the door.",
         "Finish with a festive doormat and battery candles or lanterns for a soft glow.",
       ],
-      materials: ["Pre-lit garland (battery or plug-in)", "Wreath and hanger", "Removable adhesive hooks", "Poinsettias or planters", "LED lanterns"],
-      budget: ["Dress up the wreath you already have with a new bow.", "Battery-operated garland with a timer means no cords to run."],
+      materials: [
+        "Pre-lit garland (battery or plug-in)",
+        "Wreath and hanger",
+        "Removable adhesive hooks",
+        "Poinsettias or planters",
+        "LED lanterns",
+      ],
+      budget: [
+        "Dress up the wreath you already have with a new bow.",
+        "Battery-operated garland with a timer means no cords to run.",
+      ],
       safety: [
         "Keep the doorway and steps clear so nobody trips.",
         "Use battery LED candles instead of real flames.",
         "Poinsettias can irritate pets — place them out of reach.",
       ],
       services: ["porch"],
+      story: {
+        scene: "A plain front door and an empty porch — the first thing guests see, and the easiest place to make an impression.",
+        plan: "A lit wreath on the door, pre-lit garland around the door frame and a strand of mini lights wound through the porch railing or planters.",
+        result:
+          "A warm, welcoming entrance that looks great in photos and needs only one outlet — or none, with battery garland.",
+      },
+      shopping: [
+        { product: "wreath", qty: 1 },
+        { product: "garland", qty: 2, note: "frames a standard door" },
+        { product: "mini", qty: 1 },
+        { product: "plantTies", qty: 1 },
+      ],
     },
     {
       day: 4,
@@ -249,6 +450,18 @@ export const christmasCampaign = {
       ],
       safety: ["Run cords along edges, not across walkways.", "Use outdoor-rated products only."],
       services: ["porch", "yard"],
+      story: {
+        scene: "A family that wants the house to look festive this year without spending a lot.",
+        plan: "Put the money where people look: mini lights along the front, net lights on two shrubs and a short row of candy canes by the door.",
+        result: "A cheerful, complete look for a fraction of a full roofline display — and everything is reusable next year.",
+      },
+      shopping: [
+        { product: "mini", qty: 2 },
+        { product: "netLights", qty: 2 },
+        { product: "candyCanes", qty: 1 },
+        { product: "timer", qty: 1 },
+        { product: "cord", qty: 1 },
+      ],
     },
     {
       day: 5,
@@ -263,13 +476,28 @@ export const christmasCampaign = {
         "Connect lit markers in one run and hide the cable under mulch or along the edge.",
         "Plug into an outdoor timer so they switch on at dusk.",
       ],
-      materials: ["Lit candy cane pathway markers", "Extra ground stakes for sandy soil", "Outdoor-rated extension cord", "Outdoor timer"],
+      materials: [
+        "Lit candy cane pathway markers",
+        "Extra ground stakes for sandy soil",
+        "Outdoor-rated extension cord",
+        "Outdoor timer",
+      ],
       budget: ["Unlit candy canes plus a strand of mini lights along the edge cost less than lit sets."],
       safety: [
         "Keep markers far enough from the path that they won't trip anyone.",
         "Mark sprinkler heads and irrigation lines before pushing stakes in.",
       ],
       services: ["yard"],
+      story: {
+        scene: "A dark walkway from the driveway to the front door — guests can't see where they're going.",
+        plan: "Two rows of six lighted candy canes, evenly spaced along both sides of the path, on one timer.",
+        result: "A cheerful lit path the kids love, and a safer walk to the door after dark.",
+      },
+      shopping: [
+        { product: "candyCanes", qty: 4, note: "12 canes, 2 rows of 6" },
+        { product: "cord", qty: 1 },
+        { product: "timer", qty: 1 },
+      ],
     },
     {
       day: 6,
@@ -286,8 +514,21 @@ export const christmasCampaign = {
       ],
       materials: ["Mini lights", "Adhesive light clips", "Window wreaths and hangers", "Battery window candles", "Garland"],
       budget: ["Decorate the street-facing windows only.", "Battery candles with built-in timers need no outlets."],
-      safety: ["Don't trap cords in window frames or sliding doors.", "Use LED lights — they stay cool against glass and curtains."],
+      safety: [
+        "Don't trap cords in window frames or sliding doors.",
+        "Use LED lights — they stay cool against glass and curtains.",
+      ],
       services: ["porch"],
+      story: {
+        scene: "Big front windows that look dark and empty from the street at night.",
+        plan: "Battery candles in each front window, a wreath centered in the main window and mini lights around the frames.",
+        result: "A cozy glow from inside and out — and battery candles need no cords or outlets.",
+      },
+      shopping: [
+        { product: "windowCandles", qty: 1 },
+        { product: "wreath", qty: 1 },
+        { product: "mini", qty: 2 },
+      ],
     },
     {
       day: 7,
@@ -302,7 +543,12 @@ export const christmasCampaign = {
         "Keep a gentle, even drape and keep the plug end near an outdoor outlet.",
         "Add lanterns or a small lit palm by the pool for depth.",
       ],
-      materials: ["Outdoor café/Edison string lights (LED)", "Screen-safe clips or zip ties", "Outdoor-rated extension cord", "Smart plug or timer"],
+      materials: [
+        "Outdoor café/Edison string lights (LED)",
+        "Screen-safe clips or zip ties",
+        "Outdoor-rated extension cord",
+        "Smart plug or timer",
+      ],
       budget: ["Outdoor string lights can stay up year-round — one purchase, every holiday."],
       safety: [
         "Keep lights and cords well away from the pool and pool equipment.",
@@ -310,6 +556,17 @@ export const christmasCampaign = {
         "Don't puncture or overload the screen enclosure.",
       ],
       services: ["lanai"],
+      story: {
+        scene: "A lanai and pool area where the family spends evenings — but it's lit by a single porch light.",
+        plan: "Two runs of outdoor patio string lights across the lanai or pool cage, tied off with soft ties, on a timer.",
+        result: "A backyard that feels like a holiday party every night of the season — and the lights can stay up year-round.",
+      },
+      shopping: [
+        { product: "patioLights", qty: 2 },
+        { product: "plantTies", qty: 1 },
+        { product: "timer", qty: 1 },
+        { product: "cord", qty: 1 },
+      ],
     },
     {
       day: 8,
@@ -326,8 +583,21 @@ export const christmasCampaign = {
       ],
       materials: ["Warm-white LED lights (2700–3000K)", "Multicolor LED lights", "Clips and timer"],
       budget: ["Color-changing LED strands give you both looks in one purchase."],
-      safety: ["Don't mix old incandescent and LED strands on the same run.", "Follow the maximum strands-per-outlet on the box."],
+      safety: [
+        "Don't mix old incandescent and LED strands on the same run.",
+        "Follow the maximum strands-per-outlet on the box.",
+      ],
       services: ["roofline", "palms"],
+      story: {
+        scene: "A homeowner standing in the store aisle, unsure whether to go classic warm white or fun multicolor.",
+        plan: "Buy one strand of each, hang them side by side for a night and look from the street before buying the rest.",
+        result:
+          "A confident choice for the price of two strands — warm white for an elegant look, multicolor for nostalgia, or warm white roofline with colorful palms.",
+      },
+      shopping: [
+        { product: "mini", qty: 1 },
+        { product: "miniMulti", qty: 1 },
+      ],
     },
     {
       day: 9,
@@ -344,8 +614,22 @@ export const christmasCampaign = {
       ],
       materials: ["Net lights", "Mini lights", "Garden stake lights", "Ground stakes for sandy soil", "Outdoor timer"],
       budget: ["Net lights go up in minutes and cost less than wrapping by hand.", "Light the shrubs near the entrance first."],
-      safety: ["Keep connections off wet ground — use stakes or plastic connector covers.", "Avoid irrigation heads and run sprinklers away from plugs."],
+      safety: [
+        "Keep connections off wet ground — use stakes or plastic connector covers.",
+        "Avoid irrigation heads and run sprinklers away from plugs.",
+      ],
       services: ["palms"],
+      story: {
+        scene: "Four shrubs and a small sago palm in the front bed, invisible once the sun goes down.",
+        plan: "Drape net lights over each shrub for even coverage, and wind mini lights through the sago palm.",
+        result: "The whole garden bed glows evenly — one of the fastest, most affordable ways to light a yard.",
+      },
+      shopping: [
+        { product: "netLights", qty: 4 },
+        { product: "mini", qty: 2, note: "for the sago palm" },
+        { product: "cord", qty: 1 },
+        { product: "timer", qty: 1 },
+      ],
     },
     {
       day: 10,
@@ -362,8 +646,22 @@ export const christmasCampaign = {
       ],
       materials: ["Tree and stand", "Indoor LED lights", "Ornaments and hooks", "Garland", "Tree skirt"],
       budget: ["Reuse ornaments and add a single new color theme.", "Fresh garland trimmings from the tree lot are often free."],
-      safety: ["Keep live trees watered and away from heat sources.", "Don't overload power strips — use one rated for the load."],
+      safety: [
+        "Keep live trees watered and away from heat sources.",
+        "Don't overload power strips — use one rated for the load.",
+      ],
       services: ["indoor"],
+      story: {
+        scene: "A living room with the tree box still in the garage and a bare mantel.",
+        plan: "Set up the tree, add extra warm-white lights for a fuller glow, garland on the mantel and candles in the windows.",
+        result: "A finished, cozy living room in an afternoon — ready for family photos.",
+      },
+      shopping: [
+        { product: "tree", qty: 1, note: "skip if you have one" },
+        { product: "mini", qty: 4, note: "extra lights for a fuller tree" },
+        { product: "garland", qty: 1 },
+        { product: "windowCandles", qty: 1 },
+      ],
     },
     {
       day: 11,
@@ -382,6 +680,19 @@ export const christmasCampaign = {
       budget: ["Do the front only — the back can wait for next year."],
       safety: ["Don't rush ladder work — let Jack handle it.", "Test strands before hanging to avoid redoing work."],
       services: ["roofline", "porch", "yard"],
+      story: {
+        scene: "Family arrives in two days and the house isn't decorated yet.",
+        plan: "Focus on the front: a roofline strand, a wreath on the door and net lights on the two shrubs by the entrance.",
+        result: "A finished-looking house in one visit — just in time for the guests.",
+      },
+      shopping: [
+        { product: "c9", qty: 1 },
+        { product: "clips", qty: 1 },
+        { product: "wreath", qty: 1 },
+        { product: "netLights", qty: 2 },
+        { product: "timer", qty: 1 },
+        { product: "cord", qty: 1 },
+      ],
     },
     {
       day: 12,
@@ -398,10 +709,19 @@ export const christmasCampaign = {
       ],
       materials: ["Storage bins with lids", "Light reels or cardboard", "Labels and marker", "Tissue or bubble wrap"],
       budget: ["Book removal together with installation and plan it once."],
-      safety: ["Don't pull strands down by the wire — unclip them.", "Store lights dry to prevent corrosion in Florida humidity."],
+      safety: [
+        "Don't pull strands down by the wire — unclip them.",
+        "Store lights dry to prevent corrosion in Florida humidity.",
+      ],
       services: ["removal"],
+      story: {
+        scene: "January: the lights are still up, and nobody wants to climb the ladder again.",
+        plan: "Unclip everything, test and coil each strand onto reels, and pack decorations in labeled boxes for next year.",
+        result: "Clean rooflines, no damaged gutters, and lights that work on the first try next December.",
+      },
+      shopping: [{ product: "storage", qty: 2 }],
     },
-  ] satisfies DecoratingIdea[],
+  ] satisfies DecoratingIdea[] as DecoratingIdea[],
 };
 
 export type ChristmasCampaign = typeof christmasCampaign;

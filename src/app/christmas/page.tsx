@@ -6,6 +6,7 @@ import { ArrowRight, Camera, Check, Lightbulb, MapPin, Phone, ShieldCheck } from
 import { christmasCampaign as campaign } from "@/config/campaigns/christmas";
 import { business } from "@/config/business";
 import { pageMetadata } from "@/lib/seo";
+import { costSheet } from "@/lib/shopping";
 import { isLeadDeliveryConfigured } from "@/lib/lead-delivery";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 import { Button } from "@/components/ui/button";
@@ -261,10 +262,17 @@ export default function ChristmasPage() {
           <h2 id="ideas-heading" className="mt-1 font-heading text-3xl sm:text-5xl">
             {seo.ideasTitle}
           </h2>
-          <p className="mt-2 max-w-3xl text-paper/85">
-            Twelve practical, Florida-friendly looks you can do yourself — or let Jack do for you. Images are illustrations for
-            inspiration, not photos of completed jobs.
-          </p>
+          <div className="mt-3 max-w-3xl space-y-2 text-lg text-paper/85">
+            <p>
+              It starts with a dark house on a bright street. Day by day, one idea at a time, it becomes the house the neighbors
+              slow down for — a lit roofline, glowing palms, a welcoming porch, a candy-cane path — and in January it all comes
+              down neatly, ready for next year.
+            </p>
+            <p className="text-base">
+              Each idea is a short story with a shopping list, store links and an estimated materials cost. Do it yourself, or let
+              Jack do it for you. Images are illustrations or stock photos for inspiration, not photos of completed jobs.
+            </p>
+          </div>
           <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {campaign.ideas.map((idea) => (
               <li
@@ -291,7 +299,12 @@ export default function ChristmasPage() {
                       {idea.title}
                     </Link>
                   </h3>
-                  <p className="mt-1 flex-1 text-paper/85">{idea.summary}</p>
+                  <p className="mt-1 flex-1 text-paper/85">{idea.story.scene}</p>
+                  {costSheet(idea.shopping).short && (
+                    <p className="mt-3 text-sm font-semibold text-paper/80">
+                      Store materials: about <span className="text-brand">{costSheet(idea.shopping).short}</span>
+                    </p>
+                  )}
                   <div className="mt-4 flex flex-wrap gap-2">
                     <Button asChild size="sm">
                       <Link href={lookHref(idea.slug)}>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ListChecks, PiggyBank, ShieldCheck, Wrench } from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowLeft, ArrowRight, PiggyBank, ShieldCheck } from "lucide-react";
 import { christmasCampaign as campaign } from "@/config/campaigns/christmas";
 import { business } from "@/config/business";
 import { pageMetadata } from "@/lib/seo";
@@ -11,6 +12,9 @@ import { Button } from "@/components/ui/button";
 import { CallButton } from "@/components/PrimaryCTA";
 import { BulbString } from "@/components/christmas/BulbString";
 import { ShareIdea } from "@/components/christmas/ShareIdea";
+import { CostSheet } from "@/components/christmas/CostSheet";
+import { costSheet } from "@/lib/shopping";
+import { products } from "@/config/campaigns/christmas";
 import { lookHref } from "@/components/christmas/serviceIcons";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -46,6 +50,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const red = "#D62839";
 
+function ChapterLabel({ n }: { n: number }) {
+  return (
+    <p className="text-sm font-bold uppercase tracking-wide" style={{ color: red }}>
+      Chapter {n}
+    </p>
+  );
+}
+
+function Chapter({ n, title, id, children }: { n: number; title: string; id: string; children: ReactNode }) {
+  return (
+    <section aria-labelledby={id}>
+      <ChapterLabel n={n} />
+      <h2 id={id} className="mt-1 font-heading text-3xl sm:text-4xl">
+        {title}
+      </h2>
+      <div className="mt-3 text-lg sm:text-xl">{children}</div>
+    </section>
+  );
+}
+
 export default async function IdeaPage({ params }: Props) {
   const idea = find((await params).slug);
   if (!idea) notFound();
@@ -53,15 +77,9 @@ export default async function IdeaPage({ params }: Props) {
   const prev = campaign.ideas[i - 1];
   const next = campaign.ideas[i + 1];
   const url = `${business.siteUrl}${pathFor(idea.slug)}`;
+  const sheet = costSheet(idea.shopping);
 
   const lists = [
-    {
-      title: "How to do it",
-      icon: ListChecks,
-      items: idea.steps,
-      ordered: true,
-    },
-    { title: "What you'll need", icon: Wrench, items: idea.materials },
     { title: "Save money", icon: PiggyBank, items: idea.budget },
     { title: "Stay safe", icon: ShieldCheck, items: idea.safety },
   ];
@@ -76,10 +94,19 @@ export default async function IdeaPage({ params }: Props) {
           description: idea.summary,
           image: `${business.siteUrl}${idea.image}`,
           url,
-          supply: idea.materials.map((name) => ({
+          supply: idea.shopping.map((i) => ({
             "@type": "HowToSupply",
-            name,
+            name: products[i.product].name,
+            requiredQuantity: i.qty,
           })),
+          ...(sheet.total && {
+            estimatedCost: {
+              "@type": "MonetaryAmount",
+              currency: "USD",
+              minValue: sheet.total[0].toFixed(2),
+              maxValue: sheet.total[1].toFixed(2),
+            },
+          }),
           step: idea.steps.map((text, n) => ({
             "@type": "HowToStep",
             position: n + 1,
@@ -141,26 +168,72 @@ export default async function IdeaPage({ params }: Props) {
           </div>
         </header>
 
-        <div className="mx-auto grid max-w-7xl gap-5 px-4 py-10 sm:px-6 md:grid-cols-2 lg:px-8">
-          {lists.map(({ title, icon: Icon, items, ordered }) => {
-            const List = ordered ? "ol" : "ul";
-            return (
+        {/* The idea as a short story: scene → plan → shopping → steps → result */}
+        <div className="mx-auto max-w-4xl space-y-10 px-4 py-10 sm:px-6">
+          <Chapter n={1} title="The scene" id="scene">
+            <p>{idea.story.scene}</p>
+            {idea.photo && (
+              <figure className="mt-5">
+                <Image
+                  src={idea.photo.src}
+                  width={idea.photo.width}
+                  height={idea.photo.height}
+                  alt={idea.photo.alt}
+                  sizes="(min-width: 896px) 832px, 100vw"
+                  className="h-auto w-full rounded-[var(--radius-card)] border-2 border-ink"
+                />
+                <figcaption className="mt-1.5 text-sm text-muted">
+                  Stock photo by{" "}
+                  <a href={idea.photo.creditUrl} target="_blank" rel="noopener noreferrer" className="underline">
+                    {idea.photo.credit}
+                  </a>{" "}
+                  on {idea.photo.source} — inspiration only, not a Call Jack Pro job.
+                </figcaption>
+              </figure>
+            )}
+          </Chapter>
+
+          <Chapter n={2} title="The plan" id="plan">
+            <p>{idea.story.plan}</p>
+          </Chapter>
+
+          <div>
+            <ChapterLabel n={3} />
+            <div className="mt-2">
+              <CostSheet items={idea.shopping} headingId="cost-sheet" />
+            </div>
+          </div>
+
+          <Chapter n={4} title="Step by step" id="steps">
+            <ol className="list-decimal space-y-2 pl-6">
+              {idea.steps.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+          </Chapter>
+
+          <div className="grid gap-5 md:grid-cols-2">
+            {lists.map(({ title, icon: Icon, items }) => (
               <section
                 key={title}
                 aria-labelledby={`h-${title}`}
-                className={`rounded-[var(--radius-card)] border-2 border-ink p-5 sm:p-6 ${ordered ? "md:row-span-2" : ""}`}
+                className="rounded-[var(--radius-card)] border-2 border-ink p-5 sm:p-6"
               >
                 <h2 id={`h-${title}`} className="flex items-center gap-2 font-heading text-2xl">
                   <Icon aria-hidden className="size-6" /> {title}
                 </h2>
-                <List className={`mt-3 space-y-2 pl-6 text-lg ${ordered ? "list-decimal" : "list-disc"}`}>
+                <ul className="mt-3 list-disc space-y-2 pl-6 text-lg">
                   {items.map((t) => (
                     <li key={t}>{t}</li>
                   ))}
-                </List>
+                </ul>
               </section>
-            );
-          })}
+            ))}
+          </div>
+
+          <Chapter n={5} title="The result" id="result">
+            <p>{idea.story.result}</p>
+          </Chapter>
         </div>
 
         <section aria-labelledby="look-cta" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
