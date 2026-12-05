@@ -171,6 +171,15 @@ export type DecoratingIdea = {
 };
 
 const img = (slug: string) => `/images/christmas/${slug}.webp`;
+const unsplash = (slug: string, height: number, alt: string, credit: string, handle: string): IdeaPhoto => ({
+  src: `/images/christmas/photos/${slug}.webp`,
+  width: 1600,
+  height,
+  alt,
+  credit,
+  creditUrl: `https://unsplash.com/@${handle}`,
+  source: "Unsplash",
+});
 const pexels = (slug: string, height: number, alt: string, credit: string, handle: string): IdeaPhoto => ({
   src: `/images/christmas/photos/${slug}.webp`,
   width: 1600,
@@ -317,6 +326,13 @@ export const christmasCampaign = {
       title: "Classic warm-white roofline",
       summary: "The timeless look: one clean line of warm-white bulbs tracing your roof and eaves.",
       image: img("classic-roofline"),
+      photo: unsplash(
+        "classic-roofline",
+        1067,
+        "A two-story home at night with warm white C9 bulbs along every roofline, garland on the fence and lit hedges in front",
+        "Gautam Krishnan",
+        "gautamkrishnan",
+      ),
       alt: "Illustration of a single-story Florida home at night with warm-white lights along the roofline and eaves, a wreath on the door and palm trees on both sides",
       steps: [
         "Measure the roofline and eaves you want lit (front-facing edges first) so you buy the right length.",
@@ -359,6 +375,13 @@ export const christmasCampaign = {
       title: "Florida Christmas palm trees",
       summary: "Nothing says Florida Christmas like palms wrapped in light from trunk to fronds.",
       image: img("florida-palm-trees"),
+      photo: pexels(
+        "florida-palm-trees",
+        1068,
+        "Looking up a palm tree trunk wrapped in warm white string lights at night",
+        "Mohannad Sadek",
+        "mohannad-sadek-476185750",
+      ),
       alt: "Illustration of a Florida home at night with three palm trees: two wrapped in warm-white lights from trunk to fronds and one wrapped in red, green and gold lights",
       steps: [
         "Count the palms you want to light and measure trunk height — you'll need roughly 1.5× the height in lights for a spiral wrap.",
@@ -451,6 +474,13 @@ export const christmasCampaign = {
       title: "Affordable Christmas decorating",
       summary: "Big impact on a small budget: a wreath, lit shrubs, stake lights and a pair of candy canes.",
       image: img("affordable-decorating"),
+      photo: unsplash(
+        "affordable-decorating",
+        1065,
+        "A single strand of colorful C9 bulbs clipped along a roof edge at dusk",
+        "Bob Ricca",
+        "bobricca",
+      ),
       alt: "Illustration of a modest Florida home at night decorated simply with a door wreath, net lights on two shrubs, a row of stake lights and two candy canes",
       steps: [
         "Pick one focal point — usually the front door — and decorate it first.",
@@ -485,6 +515,13 @@ export const christmasCampaign = {
       title: "Candy cane pathways",
       summary: "Guide guests to the door with a cheerful row of candy canes on each side of the walk.",
       image: img("candy-cane-pathways"),
+      photo: unsplash(
+        "candy-cane-pathways",
+        1067,
+        "Glowing candy cane lights and white icicle lights decorating a tree and roofline at night",
+        "Christina Abken",
+        "christinaabken",
+      ),
       alt: "Illustration of a front walkway at night lined on both sides with red-and-white candy canes leading to a home with lit palm trees",
       steps: [
         "Measure your walkway and space markers about 3–4 feet apart on each side.",
@@ -604,6 +641,13 @@ export const christmasCampaign = {
       title: "Warm white vs. multicolored lights",
       summary: "Elegant and classic, or fun and nostalgic? How to pick the right lights for your home.",
       image: img("warm-white-vs-multicolored"),
+      photo: unsplash(
+        "warm-white-vs-multicolored",
+        1067,
+        "A cottage patio mixing multicolored bulbs on the shrubs with warm white garland on a picket fence",
+        "Gautam Krishnan",
+        "gautamkrishnan",
+      ),
       alt: "Side-by-side illustration of the same Florida home lit two ways: warm-white roofline lights on the left and red, green, gold and white multicolored lights on the right",
       steps: [
         "Warm white suits light-colored stucco, classic and coastal homes, and pairs with any decoration.",
@@ -635,6 +679,13 @@ export const christmasCampaign = {
       title: "Illuminated shrubs & gardens",
       summary: "Net lights on shrubs, a lit sago palm and garden stake lights make the whole yard glow.",
       image: img("illuminated-shrubs-and-gardens"),
+      photo: unsplash(
+        "illuminated-shrubs-and-gardens",
+        1067,
+        "Small trees wrapped in warm white lights and a lit reindeer and sleigh on a front lawn at night",
+        "Gautam Krishnan",
+        "gautamkrishnan",
+      ),
       alt: "Illustration of a Florida front yard at night with round shrubs covered in net lights, a small light-wrapped palm and glowing garden stake lights",
       steps: [
         "Drape net lights evenly over shrubs, starting from the side nearest the outlet.",
@@ -706,6 +757,13 @@ export const christmasCampaign = {
       title: "Last-minute Christmas makeover",
       summary: "Guests on the way? A quick roofline line, a wreath and lit shrubs make a big difference fast.",
       image: img("last-minute-christmas-makeover"),
+      photo: unsplash(
+        "last-minute-christmas-makeover",
+        1067,
+        "A two-story home at night with a tree in the front window, a lit star, lit trees by the door and candy canes along the hedge",
+        "Gautam Krishnan",
+        "gautamkrishnan",
+      ),
       alt: "Illustration of Jack from Call Jack Pro in a Santa hat next to a clock, in front of a Florida home quickly decorated with warm roofline lights, a wreath, lit shrubs and a lit palm",
       steps: [
         "Focus on the three highest-impact spots: front roofline, front door and entrance shrubs.",

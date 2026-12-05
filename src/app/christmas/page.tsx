@@ -270,7 +270,8 @@ export default function ChristmasPage() {
             </p>
             <p className="text-base">
               Each idea is a short story with a shopping list, store links and an estimated materials cost. Do it yourself, or let
-              Jack do it for you. Images are illustrations or stock photos for inspiration, not photos of completed jobs.
+              Jack do it for you. Photos are free stock images for inspiration (credits on each idea page), not photos of
+              completed jobs.
             </p>
           </div>
           <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -280,15 +281,20 @@ export default function ChristmasPage() {
                 id={idea.slug}
                 className="flex scroll-mt-20 flex-col overflow-hidden rounded-[var(--radius-card)] border-2 border-paper/20 bg-night-2"
               >
-                <Link href={`/christmas/ideas/${idea.slug}`} className="group block">
+                <Link href={`/christmas/ideas/${idea.slug}`} className="group relative block">
                   <Image
-                    src={idea.image}
-                    width={1200}
-                    height={800}
-                    alt={idea.alt}
+                    src={idea.photo?.src ?? idea.image}
+                    width={idea.photo?.width ?? 1200}
+                    height={idea.photo?.height ?? 800}
+                    alt={idea.photo?.alt ?? idea.alt}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="h-auto w-full transition-opacity group-hover:opacity-90"
+                    className="aspect-[3/2] h-auto w-full object-cover transition-opacity group-hover:opacity-90"
                   />
+                  {idea.photo && (
+                    <span className="absolute right-2 bottom-2 rounded bg-night/80 px-2 py-0.5 text-xs text-paper/90">
+                      Stock photo
+                    </span>
+                  )}
                 </Link>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-sm font-bold uppercase tracking-wide" style={{ color: "#FF8A95" }}>
