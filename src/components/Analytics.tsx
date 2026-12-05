@@ -25,6 +25,19 @@ export function trackEvent(name: string, params: Record<string, unknown> = {}) {
 export function Analytics() {
   const id = business.gaMeasurementId;
 
+  // Remember the campaign that brought the visitor (first touch this session) so leads can report it.
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const utm = Object.fromEntries(
+        ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].flatMap((k) =>
+          params.get(k) ? [[k, params.get(k)!.slice(0, 100)]] : [],
+        ),
+      );
+      if (Object.keys(utm).length && !sessionStorage.getItem("cjp_utm")) sessionStorage.setItem("cjp_utm", JSON.stringify(utm));
+    } catch {}
+  }, []);
+
   useEffect(() => {
     if (!id) return;
     const onClick = (e: MouseEvent) => {

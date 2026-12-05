@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { CampaignBanner } from "@/components/christmas/CampaignBanner";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { TrustFeatures } from "@/components/sections/TrustFeatures";
 import { EmergencyNightSection } from "@/components/sections/EmergencyNightSection";
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      <CampaignBanner />
       <HeroSection />
       <ServicesGrid />
       <TrustFeatures />

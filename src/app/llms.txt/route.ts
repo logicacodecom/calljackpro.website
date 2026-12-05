@@ -1,6 +1,7 @@
 import { business, profileLabel, serviceAreaPages } from "@/config/business";
 import { services } from "@/config/services";
 import { areasByState, faqs } from "@/config/faq";
+import { christmasCampaign } from "@/config/campaigns/christmas";
 
 /**
  * /llms.txt — a plain-text summary of the business for AI assistants and
@@ -32,6 +33,9 @@ export function GET() {
     "## Services",
     ...services.map((s) => `- [${s.title}](${url}${s.href}): ${s.items.join(", ")}`),
     `- [Emergency lockout](${url}/lockout): home, business and vehicle lockouts`,
+    `- [Christmas decorating](${url}${christmasCampaign.path}) (${christmasCampaign.areas.join(", ")}, FL): ${christmasCampaign.services
+      .map((s) => s.title.toLowerCase())
+      .join(", ")}. Customer supplies the decorations; free estimate, no fixed prices.`,
     "",
     "## Pages",
     `- [Home](${url}/)`,

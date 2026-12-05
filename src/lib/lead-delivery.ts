@@ -23,25 +23,38 @@ export type ServiceLead = ServiceRequestInput & {
   emergency: boolean;
   submittedAt: string;
   source: string;
+  /** Extra labelled details (e.g. Christmas estimate answers), shown after the standard rows. */
+  extraRows?: [string, string][];
+  /** Label for the free-text field (defaults to "Problem"). */
+  descriptionLabel?: string;
 };
+
+/** A customer photo attached to a lead. Only emailed — never stored or published by the site. */
+export type LeadAttachment = { filename: string; contentType: string; content: Buffer };
 
 export interface LeadDeliveryProvider {
   name: string;
   isConfigured(): boolean;
-  deliver(lead: ServiceLead): Promise<void>;
+  deliver(lead: ServiceLead, attachments?: LeadAttachment[]): Promise<void>;
 }
 
 const webhookProvider: LeadDeliveryProvider = {
   name: "webhook",
   isConfigured: () => Boolean(process.env.LEAD_WEBHOOK_URL),
-  async deliver(lead) {
+  async deliver(lead, attachments = []) {
     const res = await fetch(process.env.LEAD_WEBHOOK_URL!, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         ...(process.env.LEAD_WEBHOOK_SECRET && { Authorization: `Bearer ${process.env.LEAD_WEBHOOK_SECRET}` }),
       },
-      body: JSON.stringify({ type: "service_request", business: business.name, lead }),
+      // Photos are not forwarded to webhooks (only to Gmail); the webhook gets their names and sizes.
+      body: JSON.stringify({
+        type: "service_request",
+        business: business.name,
+        lead,
+        attachments: attachments.map((a) => ({ filename: a.filename, contentType: a.contentType, size: a.content.length })),
+      }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
@@ -59,15 +72,17 @@ const gmailPassword = () => process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "") 
 const gmailProvider: LeadDeliveryProvider = {
   name: "gmail",
   isConfigured: () => Boolean(gmailPassword()),
-  async deliver(lead) {
+  async deliver(lead, attachments = []) {
     const tel = `tel:+1${phoneDigits(lead.phone)}`;
     const rows: [string, string, string?][] = [
       ["Name", lead.name],
       ["Phone", lead.phone, tel],
       ["Service", lead.serviceLabel + (lead.emergency ? " (EMERGENCY)" : "")],
       ["Location / ZIP", lead.location],
-      ["Problem", lead.description],
+      [lead.descriptionLabel ?? "Problem", lead.description || "—"],
       ["Preferred time", lead.preferredTime || "—"],
+      ...(lead.extraRows ?? []),
+      ...(attachments.length ? ([["Photos", `${attachments.length} attached`]] as [string, string][]) : []),
       ["Submitted", new Date(lead.submittedAt).toLocaleString("en-US", { timeZone: "America/New_York" }) + " ET"],
     ];
     const cell = ([, v, href]: [string, string, string?]) =>
@@ -84,6 +99,7 @@ const gmailProvider: LeadDeliveryProvider = {
       from: { name: `${business.name} Website`, address: gmailUser() },
       to: (process.env.LEAD_EMAIL_TO?.trim() || gmailUser()).split(",").map((s) => s.trim()).filter(Boolean),
       subject: `${lead.emergency ? "[URGENT] " : ""}New request: ${lead.serviceLabel} — ${lead.name} (${lead.phone})`,
+      attachments: attachments.map((a) => ({ filename: a.filename, content: a.content, contentType: a.contentType })),
       text: [`New service request from the website. Call back: ${lead.phone}`, "", ...rows.map(([k, v]) => `${k}: ${v}`)].join(
         "\n",
       ),
@@ -112,9 +128,12 @@ export function buildLead(input: ServiceRequestInput): ServiceLead {
 }
 
 /** Delivers to every configured provider; succeeds if at least one accepts. */
-export async function deliverLead(lead: ServiceLead): Promise<{ delivered: string[]; failed: string[] }> {
+export async function deliverLead(
+  lead: ServiceLead,
+  attachments: LeadAttachment[] = [],
+): Promise<{ delivered: string[]; failed: string[] }> {
   const active = providers.filter((p) => p.isConfigured());
-  const results = await Promise.allSettled(active.map((p) => p.deliver(lead)));
+  const results = await Promise.allSettled(active.map((p) => p.deliver(lead, attachments)));
   const delivered: string[] = [];
   const failed: string[] = [];
   results.forEach((r, i) => {
