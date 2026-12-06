@@ -160,7 +160,9 @@ export const business = {
   links: {
     googleBusinessUrl: env("NEXT_PUBLIC_GOOGLE_BUSINESS_URL") ?? "https://share.google/iE1gBzzXEU6oSwhTQ",
     googleReviewUrl: env("NEXT_PUBLIC_GOOGLE_REVIEW_URL"),
-    profileUrls: list(env("NEXT_PUBLIC_PROFILE_URLS") ?? "https://yelp.to/_5v3on9zD5"),
+    profileUrls: list(
+      env("NEXT_PUBLIC_PROFILE_URLS") ?? "https://nextdoor.com/page/call-jack-p-o-brandon-fl/,https://yelp.to/_5v3on9zD5",
+    ),
   },
 
   /** Google Analytics 4 measurement ID (G-XXXXXXX). Defaults to the Call Jack Pro GA4 property; enables call/lead tracking. */

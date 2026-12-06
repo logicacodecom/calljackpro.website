@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { business, profileLabel, serviceAreaPages } from "@/config/business";
+import { reviewPath } from "@/config/reviews";
 import { mainNav, servicesMenu } from "@/config/navigation";
 import { Logo } from "@/components/Logo";
 import { CallButton } from "@/components/PrimaryCTA";
@@ -78,9 +79,7 @@ export function Footer() {
                 )}
               </dd>
             </div>
-            {(business.links.googleReviewUrl ||
-              business.links.googleBusinessUrl ||
-              business.links.profileUrls.length > 0) && (
+            {(business.links.googleReviewUrl || business.links.googleBusinessUrl || business.links.profileUrls.length > 0) && (
               <div>
                 <dt className="font-bold">Find us online</dt>
                 <dd className="flex flex-wrap gap-x-3">
@@ -89,11 +88,9 @@ export function Footer() {
                       Google Business Profile
                     </a>
                   )}
-                  {business.links.googleReviewUrl && (
-                    <a className="underline" href={business.links.googleReviewUrl} target="_blank" rel="noopener">
-                      Leave a review
-                    </a>
-                  )}
+                  <Link className="underline" href={reviewPath}>
+                    Leave a review
+                  </Link>
                   {business.links.profileUrls.map((url) => (
                     <a key={url} className="underline" href={url} target="_blank" rel="noopener">
                       {profileLabel(url)}

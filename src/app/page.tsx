@@ -4,6 +4,7 @@ import { CampaignBanner } from "@/components/christmas/CampaignBanner";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { TrustFeatures } from "@/components/sections/TrustFeatures";
 import { EmergencyNightSection } from "@/components/sections/EmergencyNightSection";
+import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { business } from "@/config/business";
 
@@ -28,6 +29,7 @@ export default function HomePage() {
       <ServicesGrid />
       <TrustFeatures />
       <EmergencyNightSection />
+      <ReviewsSection />
       <ContactCTA />
     </>
   );
