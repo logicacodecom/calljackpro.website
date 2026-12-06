@@ -44,6 +44,10 @@ export const reviewPlatforms: ReviewPlatform[] = [
 /** Platforms shown on /review (Yelp's rules don't allow asking customers for reviews). */
 export const askPlatforms = reviewPlatforms.filter((p) => p.ask);
 
+/** Profiles with no reviews yet: kept in the footer, left out of the homepage reviews section. */
+const noReviewsYet = ["Yelp"];
+export const readPlatforms = reviewPlatforms.filter((p) => !noReviewsYet.includes(p.name));
+
 export const reviewPath = "/review";
 
 /** Google rating summary. Update by hand when new reviews come in; shown with its date. */

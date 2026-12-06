@@ -1,17 +1,17 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Star } from "lucide-react";
-import { approvedTestimonials, googleRating, reviewPath, reviewPlatforms } from "@/config/reviews";
+import { approvedTestimonials, googleRating, readPlatforms, reviewPath } from "@/config/reviews";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 
 /** Links out to real reviews on each platform (no copied ratings or quotes). */
 export function ReviewsSection() {
-  if (reviewPlatforms.length === 0) return null;
+  if (readPlatforms.length === 0) return null;
   return (
     <section aria-labelledby="reviews-heading" className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:px-8">
       <SectionHeading
         id="reviews-heading"
         title="Neighbors Recommend Jack"
-        subtitle="Read what customers say about Call Jack Pro — straight from Google, Nextdoor and Yelp."
+        subtitle={`Read what customers say about Call Jack Pro — straight from ${readPlatforms.map((p) => p.name).join(" and ")}.`}
       />
       <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-lg">
         <span aria-hidden className="flex">
@@ -41,8 +41,8 @@ export function ReviewsSection() {
           ))}
         </ul>
       )}
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {reviewPlatforms.map((p) => (
+      <ul className="mx-auto mt-6 grid max-w-4xl gap-4 sm:grid-cols-2">
+        {readPlatforms.map((p) => (
           <li key={p.name}>
             <a
               href={p.readUrl}
