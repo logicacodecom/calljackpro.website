@@ -13,6 +13,8 @@ export type ReviewPlatform = {
   writeUrl: string;
   /** Short instruction shown on /review. */
   how: string;
+  /** False where the platform forbids businesses from asking for reviews (Yelp): read link only, not on /review. */
+  ask: boolean;
 };
 
 const howTo: Record<string, string> = {
@@ -29,14 +31,18 @@ export const reviewPlatforms: ReviewPlatform[] = [
           readUrl: business.links.googleBusinessUrl,
           writeUrl: business.links.googleReviewUrl ?? business.links.googleBusinessUrl,
           how: business.links.googleReviewUrl ? "Pick your stars and write a few words." : howTo.Google,
+          ask: true,
         },
       ]
     : []),
   ...business.links.profileUrls
     .map((url) => ({ url, name: profileLabel(url) }))
     .filter(({ name }) => name in howTo)
-    .map(({ url, name }) => ({ name, readUrl: url, writeUrl: url, how: howTo[name] })),
+    .map(({ url, name }) => ({ name, readUrl: url, writeUrl: url, how: howTo[name], ask: name !== "Yelp" })),
 ];
+
+/** Platforms shown on /review (Yelp's rules don't allow asking customers for reviews). */
+export const askPlatforms = reviewPlatforms.filter((p) => p.ask);
 
 export const reviewPath = "/review";
 

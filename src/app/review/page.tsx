@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ExternalLink, Star } from "lucide-react";
 import { business } from "@/config/business";
-import { reviewPath, reviewPlatforms } from "@/config/reviews";
+import { askPlatforms, reviewPath } from "@/config/reviews";
 import { pageMetadata } from "@/lib/seo";
 import { Highlight } from "@/components/Highlight";
 
@@ -9,7 +9,7 @@ import { Highlight } from "@/components/Highlight";
 export const metadata: Metadata = {
   ...pageMetadata({
     title: "Leave a Review",
-    description: `Thanks for choosing ${business.name}! Leave a quick review on Google, Nextdoor or Yelp.`,
+    description: `Thanks for choosing ${business.name}! Leave a quick review on Google or Nextdoor.`,
     path: reviewPath,
   }),
   robots: { index: false, follow: true },
@@ -27,7 +27,7 @@ export default function ReviewPage() {
         trust — and it only takes a minute. Pick whichever site you already use:
       </p>
       <ul className="mt-6 space-y-4">
-        {reviewPlatforms.map((p, i) => (
+        {askPlatforms.map((p, i) => (
           <li key={p.name}>
             <a
               href={p.writeUrl}
