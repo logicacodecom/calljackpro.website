@@ -72,6 +72,29 @@ export function GearIcon(props: IconProps) {
   );
 }
 
+export function LightsIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      {/* a sagging string of bulbs */}
+      <path d="M4 12c9 10 19 13 28 13s19-3 28-13" />
+      {[
+        [12, 19],
+        [24, 24],
+        [40, 24],
+        [52, 19],
+      ].map(([x, y]) => (
+        <g key={x}>
+          <rect x={x - 3} y={y} width="6" height="5" rx="1" fill="#111111" />
+          <path d={`M${x} ${y + 5}c-6 4-6 14 0 17 6-3 6-13 0-17Z`} fill="#FFCC00" />
+        </g>
+      ))}
+      <path d="M32 25v6" />
+      <rect x="29" y="31" width="6" height="5" rx="1" fill="#111111" />
+      <path d="M32 36c-6 4-6 14 0 17 6-3 6-13 0-17Z" fill="#fff" />
+    </svg>
+  );
+}
+
 export function ClockIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>
@@ -120,6 +143,8 @@ export function ServiceIcon({ name, ...props }: IconProps & { name: ServiceIconN
       return <DrillIcon {...props} />;
     case "gear":
       return <GearIcon {...props} />;
+    case "lights":
+      return <LightsIcon {...props} />;
   }
 }
 

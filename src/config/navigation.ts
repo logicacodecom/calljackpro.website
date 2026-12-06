@@ -16,6 +16,7 @@ export const servicesMenu: NavItem[] = [
   { label: "Home Repairs", href: "/handyman#home-repairs" },
   { label: "Installation & Assembly", href: "/handyman#installation" },
   { label: "Maintenance & More", href: "/handyman#maintenance" },
+  { label: "Lighting & Décor", href: "/services/lighting-and-decor" },
   { label: "Christmas Decorating", href: "/christmas" },
 ];
 

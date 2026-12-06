@@ -73,3 +73,14 @@
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* Standalone pages (e.g. /connect, the business-card QR page) hide the site header, footer
+   and mobile call bar. Pure CSS: browsers without :has() simply show the normal chrome. */
+body:has([data-standalone-page]) {
+  padding-bottom: 0;
+}
+body:has([data-standalone-page]) > header,
+body:has([data-standalone-page]) > footer,
+body:has([data-standalone-page]) > .mobile-call-bar {
+  display: none;
+}

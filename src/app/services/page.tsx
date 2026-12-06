@@ -11,7 +11,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata = pageMetadata({
   title: "Locksmith & Handyperson Services",
   description:
-    "All Call Jack Pro services: emergency lockouts, rekeying and lock repair, home repairs, installation, furniture assembly and ongoing maintenance.",
+    "All Call Jack Pro services: emergency lockouts, rekeying and lock repair, home repairs, installation, furniture assembly, maintenance, and decorative lighting & décor installation.",
   path: "/services",
 });
 
@@ -20,6 +20,7 @@ const more: Record<string, { href: string; label: string }> = {
   "home-repairs": { href: "/handyman", label: "Handyperson services" },
   installation: { href: "/handyman#installation", label: "Installation details" },
   maintenance: { href: "/handyman#maintenance", label: "Maintenance details" },
+  "lighting-decor": { href: "/services/lighting-and-decor", label: "Lighting & décor details" },
 };
 
 export default function ServicesPage() {

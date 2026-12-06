@@ -7,7 +7,7 @@ import { REQUEST_FORM_HREF } from "@/config/navigation";
 export function MobileCallBar() {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-paper px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
+      className="mobile-call-bar fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-paper px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden"
       role="region"
       aria-label="Quick contact"
     >

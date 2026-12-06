@@ -215,6 +215,17 @@ export default function ChristmasPage() {
               ))}
             </li>
           </ul>
+          <p className="mt-6 text-lg">
+            Lights aren&rsquo;t just for Christmas. Jack also installs patio string lights, wedding and event lighting, and party
+            décor all year —{" "}
+            <Link
+              href="/services/lighting-and-decor"
+              className="inline-flex min-h-11 items-center gap-1 font-bold underline decoration-brand decoration-2 underline-offset-4"
+            >
+              see Lighting &amp; Décor Installation
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
+          </p>
         </div>
       </section>
 

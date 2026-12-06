@@ -1,4 +1,4 @@
-export type ServiceIconName = "key" | "tools" | "drill" | "gear";
+export type ServiceIconName = "key" | "tools" | "drill" | "gear" | "lights";
 
 export type Service = {
   id: string;
@@ -84,6 +84,26 @@ export const services: Service[] = [
     ],
     emergency: false,
   },
+  {
+    id: "lighting-decor",
+    title: "Lighting & Décor Installation",
+    cardTitle: ["Lighting &", "Décor"],
+    icon: "lights",
+    summary: "Decorative, holiday and event lighting — hung, styled and taken down.",
+    href: "/services/lighting-and-decor",
+    intro:
+      "Decorative lighting and décor, installed neatly and safely all year round — from Christmas rooflines to patio string lights, weddings and parties. You choose the look; Jack does the ladder work.",
+    items: [
+      "Christmas lights and holiday decorations",
+      "Seasonal and holiday lighting all year",
+      "Patio, lanai and landscape string lights",
+      "Plug-in permanent eave lighting kits",
+      "Wedding and event lighting",
+      "Party and special occasion decorations",
+      "Takedown, removal and storage packing",
+    ],
+    emergency: false,
+  },
 ];
 
 export const getService = (id: string) => services.find((s) => s.id === id)!;
@@ -96,6 +116,7 @@ export const requestCategories = [
   { value: "lock-repair", label: "Lock repair / rekeying", emergency: false },
   { value: "home-repair", label: "Home repair", emergency: false },
   { value: "installation", label: "Installation / assembly", emergency: false },
+  { value: "lighting-decor", label: "Lighting & décor installation", emergency: false },
   { value: "other", label: "Other", emergency: false },
 ] as const;
 

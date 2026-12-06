@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { business, serviceAreaPages } from "@/config/business";
 import { christmasCampaign } from "@/config/campaigns/christmas";
 
-export const routes = ["/", "/lockout", "/locksmith", "/services", "/handyman", "/about", "/contact", "/faq"] as const;
+export const routes = ["/", "/lockout", "/locksmith", "/services", "/handyman", "/about", "/contact", "/faq", "/services/lighting-and-decor"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
