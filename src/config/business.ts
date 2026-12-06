@@ -159,7 +159,7 @@ export const business = {
    */
   links: {
     googleBusinessUrl: env("NEXT_PUBLIC_GOOGLE_BUSINESS_URL") ?? "https://share.google/iE1gBzzXEU6oSwhTQ",
-    googleReviewUrl: env("NEXT_PUBLIC_GOOGLE_REVIEW_URL"),
+    googleReviewUrl: env("NEXT_PUBLIC_GOOGLE_REVIEW_URL") ?? "https://g.page/r/CV_uwtfzIvF1EBM/review",
     profileUrls: list(
       env("NEXT_PUBLIC_PROFILE_URLS") ?? "https://nextdoor.com/page/call-jack-p-o-brandon-fl/,https://yelp.to/_5v3on9zD5",
     ),

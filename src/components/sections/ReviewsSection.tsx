@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Star } from "lucide-react";
-import { reviewPath, reviewPlatforms } from "@/config/reviews";
+import { approvedTestimonials, googleRating, reviewPath, reviewPlatforms } from "@/config/reviews";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 
 /** Links out to real reviews on each platform (no copied ratings or quotes). */
@@ -13,6 +13,34 @@ export function ReviewsSection() {
         title="Neighbors Recommend Jack"
         subtitle="Read what customers say about Call Jack Pro — straight from Google, Nextdoor and Yelp."
       />
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 text-lg">
+        <span aria-hidden className="flex">
+          {Array.from({ length: 5 }, (_, i) => (
+            <Star key={i} className={`size-5 ${i < googleRating.stars ? "fill-brand text-ink" : "text-ink/40"}`} />
+          ))}
+        </span>
+        <span>
+          <strong>{googleRating.stars.toFixed(1)} on Google</strong> · {googleRating.count} reviews
+        </span>
+        <span className="text-sm text-muted">(as of {googleRating.asOf})</span>
+      </p>
+      {approvedTestimonials.length > 0 && (
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {approvedTestimonials.map((t) => (
+            <li key={t.name}>
+              <figure className="flex h-full flex-col rounded-[var(--radius-card)] bg-cream p-5">
+                <blockquote className="flex-1 text-lg italic">&ldquo;{t.quote}&rdquo;</blockquote>
+                <figcaption className="mt-3 text-sm">
+                  <strong>{t.name}</strong> ·{" "}
+                  <a href={t.url} target="_blank" rel="noopener noreferrer" className="underline">
+                    {t.source === "Google" ? "Google review" : "Nextdoor recommendation"}
+                  </a>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
       <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {reviewPlatforms.map((p) => (
           <li key={p.name}>
