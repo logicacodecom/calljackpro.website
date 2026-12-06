@@ -160,9 +160,8 @@ export const business = {
   links: {
     googleBusinessUrl: env("NEXT_PUBLIC_GOOGLE_BUSINESS_URL") ?? "https://share.google/iE1gBzzXEU6oSwhTQ",
     googleReviewUrl: env("NEXT_PUBLIC_GOOGLE_REVIEW_URL") ?? "https://g.page/r/CV_uwtfzIvF1EBM/review",
-    profileUrls: list(
-      env("NEXT_PUBLIC_PROFILE_URLS") ?? "https://nextdoor.com/page/call-jack-p-o-brandon-fl/,https://yelp.to/_5v3on9zD5",
-    ),
+    // Yelp (https://yelp.to/_5v3on9zD5) is left out until the Yelp page is public; it currently redirects to search results.
+    profileUrls: list(env("NEXT_PUBLIC_PROFILE_URLS") ?? "https://nextdoor.com/page/call-jack-p-o-brandon-fl/"),
   },
 
   /** Google Analytics 4 measurement ID (G-XXXXXXX). Defaults to the Call Jack Pro GA4 property; enables call/lead tracking. */
