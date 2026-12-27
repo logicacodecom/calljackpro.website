@@ -26,6 +26,7 @@ Checks: `npm run lint` · `npm run typecheck` · `npm run build`
 | `/handyman` | Scheduled handyperson work + request form (no emergency messaging) |
 | `/about` | About Jack / how we work |
 | `/contact` | Call card, hours, service area, request form (`#request`) |
+| `/call` | Link-card landing page for Nextdoor and social posts (Florida, handyman first; noindex). Card image: `scripts/call-card/og.mjs` |
 | `/faq` | Plain-language Q&A with FAQPage schema (also feeds `/llms.txt`) |
 | `/llms.txt` | Plain-text business summary for AI assistants, generated from config |
 | `/areas/<city>` | One local landing page per service-area city (Tampa Bay list in `src/config/business.ts`, or `NEXT_PUBLIC_SERVICE_AREAS`) |
